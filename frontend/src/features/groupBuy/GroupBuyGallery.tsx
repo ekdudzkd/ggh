@@ -39,8 +39,19 @@ function clamp(value: number, max: number): number {
 export function GroupBuyGallery({ images, alt }: GroupBuyGalleryProps) {
   const [selected, setSelected] = useState(0)
   const [lens, setLens] = useState<Lens | null>(null)
+  /*
+   * 불러오지 못한 주소를 모아 둡니다. 주소는 있는데 파일이 없으면(404)
+   * 없는 사진으로 취급해서, 아래의 자리표시 문구와 돋보기 차단 로직을
+   * 그대로 태웁니다. 없는 사진에 돋보기가 붙으면 빈 칸이 확대됩니다.
+   */
+  const [broken, setBroken] = useState<readonly string[]>([])
   const count = images.length > 0 ? images.length : PLACEHOLDER_COUNT
-  const current = images[selected]
+  const raw = images[selected]
+  const current = raw !== undefined && !broken.includes(raw) ? raw : undefined
+
+  const markBroken = (url: string) => {
+    setBroken((prev) => (prev.includes(url) ? prev : [...prev, url]))
+  }
 
   const track = (event: React.MouseEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect()
@@ -64,7 +75,13 @@ export function GroupBuyGallery({ images, alt }: GroupBuyGalleryProps) {
         {current === undefined ? (
           `상품 이미지 ${String(selected + 1)}`
         ) : (
-          <img src={current} alt={`${alt} 이미지 ${String(selected + 1)}`} />
+          <img
+            src={current}
+            alt={`${alt} 이미지 ${String(selected + 1)}`}
+            onError={() => {
+              markBroken(current)
+            }}
+          />
         )}
 
         {/*
@@ -100,7 +117,9 @@ export function GroupBuyGallery({ images, alt }: GroupBuyGalleryProps) {
       {count > 1 && (
         <div className="caps">
           {Array.from({ length: count }, (_, index) => {
-            const source = images[index]
+            const found = images[index]
+            const source =
+              found !== undefined && !broken.includes(found) ? found : undefined
             return (
               <button
                 key={index}
@@ -114,7 +133,17 @@ export function GroupBuyGallery({ images, alt }: GroupBuyGalleryProps) {
                   setLens(null)
                 }}
               >
-                {source === undefined ? `이미지 ${String(index + 1)}` : <img src={source} alt="" />}
+                {source === undefined ? (
+                  `이미지 ${String(index + 1)}`
+                ) : (
+                  <img
+                    src={source}
+                    alt=""
+                    onError={() => {
+                      markBroken(source)
+                    }}
+                  />
+                )}
               </button>
             )
           })}

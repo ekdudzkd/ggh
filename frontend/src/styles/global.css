@@ -430,6 +430,15 @@ button,input,select,textarea{font:inherit;color:inherit;}
 .card .meta s{color:var(--muted);}
 .card .meta i{font-style:normal;margin:0 6px;}
 
+/*
+ * 주소는 있는데 파일이 없을 때(404) 남는 자리.
+ * .thumb 들이 크기를 정해두므로 100% 로 채우면 됩니다.
+ */
+.thumb-empty{
+  width:100%;height:100%;display:grid;place-items:center;
+  font-size:11px;color:var(--muted);text-align:center;
+}
+
 /* ---------- 진행률 바 ---------- */
 .bar{height:8px;background:var(--fill);}
 .bar > span{display:block;height:100%;background:var(--bar-fill);}

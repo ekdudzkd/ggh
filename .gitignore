@@ -20,3 +20,6 @@ docker-compose.override.yml
 
 # Playwright MCP 임시 산출물
 .playwright-mcp/
+
+# 로컬 개발에서 업로드된 상품 이미지 (application-local.yml 의 app.storage.local.directory)
+backend/data/

@@ -9,6 +9,17 @@ springdoc:
     tags-sorter: alpha
 
 app:
+  storage:
+    local:
+      # 상품 이미지 저장 위치.
+      #
+      # 이 값을 비워 두면 LocalProductImagePaths 의 기본값인 java.io.tmpdir 로
+      # 떨어진다. 윈도우에서는 %TEMP% 라서 "저장소 센스" 같은 OS 정리 기능이
+      # 업로드된 이미지를 통째로 지운다. 그러면 DB 의 thumbnailUrl 만 남고
+      # 파일이 사라져 목록 이미지가 전부 404 가 된다(2026-09-16 실제 발생).
+      #
+      # 프로젝트 안에 두어 OS 정리 대상에서 벗어나게 한다.
+      directory: ./data/product-images
   slot-gate:
     # 로컬은 단일 인스턴스이므로 Redis 없이도 결제 시나리오를 점검할 수 있다.
     # 배포 환경은 이 값을 켜지 않고 Redis Lua 원자성을 사용한다.

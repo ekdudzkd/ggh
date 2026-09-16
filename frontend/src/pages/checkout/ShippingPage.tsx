@@ -16,6 +16,7 @@ import { Button } from '@/shared/ui/Button'
 import { RadioGroup } from '@/shared/ui/RadioGroup'
 import { SelectField } from '@/shared/ui/Field'
 import { Steps } from '@/shared/ui/Steps'
+import { Thumbnail } from '@/shared/ui/Thumbnail'
 import { QueryBoundary } from '@/shared/ui/states'
 
 import { CHECKOUT_STEPS } from './steps'
@@ -62,7 +63,7 @@ function OrderItem({ groupBuy }: { groupBuy: GroupBuyDetail }) {
     <div className="panel">
       <div className="order-item">
         <div className="thumb">
-          {groupBuy.thumbnailUrl !== null && <img src={groupBuy.thumbnailUrl} alt="" />}
+          <Thumbnail src={groupBuy.thumbnailUrl} />
         </div>
         <div className="body">
           <div className="name">{groupBuy.productName}</div>
