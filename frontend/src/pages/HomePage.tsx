@@ -4,7 +4,7 @@ import { groupBuyQueries } from '@/entities/groupBuy/queries'
 import { GroupBuyGrid } from '@/features/groupBuy/GroupBuyGrid'
 import { useDocumentTitle } from '@/shared/lib/hooks/useDocumentTitle'
 import { ButtonLink } from '@/shared/ui/Button'
-import { QueryBoundary } from '@/shared/ui/states'
+import { EmptyState, QueryBoundary } from '@/shared/ui/states'
 
 const PREVIEW_SIZE = 8
 
@@ -47,7 +47,13 @@ export function HomePage() {
 
           <div className="mt24">
             <QueryBoundary query={query}>
-              {(page) => <GroupBuyGrid items={page.items} />}
+              {(page) =>
+                page.items.length === 0 ? (
+                  <EmptyState>지금 모집 중인 공동구매가 없습니다.</EmptyState>
+                ) : (
+                  <GroupBuyGrid items={page.items} />
+                )
+              }
             </QueryBoundary>
           </div>
         </section>
