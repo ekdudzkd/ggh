@@ -873,13 +873,13 @@ body.tone-soft .how > div{background:var(--surface);}
   padding:96px 0 60px;max-width:660px;margin:0 auto;text-align:center;
 }
 .about-lead h1{
-  margin:0 0 18px;font-size:38px;font-weight:600;
-  line-height:1.38;letter-spacing:-1.2px;word-break:keep-all;
+  margin:0 0 20px;font-size:38px;font-weight:600;
+  line-height:1.25;letter-spacing:-1.2px;word-break:keep-all;
 }
 .about-lead h1 b{color:var(--brand);font-weight:600;}
 .about-lead p{
   margin:0;font-size:14px;color:var(--ink2);
-  line-height:1.95;word-break:keep-all;
+  line-height:1.75;word-break:keep-all;
 }
 
 /* 핵심 약속 3가지. 표 안에 묻히면 안 보여서 위로 끌어올립니다. */
@@ -901,7 +901,7 @@ body.tone-soft .how > div{background:var(--surface);}
 }
 .points .d{
   display:block;font-size:12px;color:var(--ink2);
-  line-height:1.8;word-break:keep-all;
+  line-height:1.5;word-break:keep-all;
 }
 
 /* 소개 페이지는 섹션 사이를 넓게 둡니다 (.section 기본값은 48/64) */
